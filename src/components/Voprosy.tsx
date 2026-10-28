@@ -19,10 +19,23 @@ export function Voprosy() {
   return (
     <section className="overflow-hidden">
       <div className="mx-auto flex max-w-[1440px] max-lg:max-w-[640px] flex-col gap-7 px-4 py-12 lg:flex-row lg:gap-12 xl:gap-20 lg:px-[min(5.56vw,80px)] lg:py-[72px]">
-        <div className="na-olive flex flex-col gap-3 self-start rounded-[20px] bg-oliva p-6 text-krem lg:w-[40%] xl:w-[480px] lg:shrink-0 lg:gap-4 lg:rounded-[22px] lg:p-9">
-          <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold lg:text-[30px]">
-            Как проходит первая встреча
-          </h2>
+        {/* Карточка свёрнута до заголовка, текст - по нажатию (28.10.2026,
+            просьба владелицы: в рамке было слишком много текста). Штатный
+            <details>, как у вопросов справа. */}
+        <details className="na-olive group self-start rounded-[20px] bg-oliva text-krem lg:w-[40%] xl:w-[480px] lg:shrink-0 lg:rounded-[22px]">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 lg:p-9 [&::-webkit-details-marker]:hidden">
+            <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold lg:text-[30px]">
+              Как проходит первая встреча
+            </h2>
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-solnce text-xl text-tekst"
+            >
+              <span className="group-open:hidden">+</span>
+              <span className="hidden group-open:inline">−</span>
+            </span>
+          </summary>
+          <div className="-mt-3 flex flex-col gap-3 px-6 pb-6 lg:-mt-5 lg:gap-4 lg:px-9 lg:pb-9">
           <p className="m-0 text-[15px] leading-[1.55] text-abzac-oliva lg:text-[17px] lg:leading-[1.6]">
             На первой встрече мы знакомимся. Вы рассказываете, что происходит, я
             слушаю и спрашиваю. В конце говорю, как вижу вашу ситуацию и с чем
@@ -43,7 +56,8 @@ export function Voprosy() {
           >
             психотерапевтический контракт
           </Link>
-        </div>
+          </div>
+        </details>
 
         <div className="flex flex-1 flex-col">
           <h2 className="m-0 mb-2 text-[28px] font-extrabold lg:mb-6 lg:text-[46px] lg:tracking-[-0.02em]">

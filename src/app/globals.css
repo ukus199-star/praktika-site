@@ -36,8 +36,9 @@
 
 html {
   scroll-behavior: smooth;
-  /* Шапка не липкая, но якорь не должен вставать вплотную к краю. */
-  scroll-padding-top: 16px;
+  /* Шапка липкая (68 px на телефоне, 72 px ужатая на компьютере): раздел
+     по ссылке из меню не должен уезжать под неё. */
+  scroll-padding-top: 84px;
 }
 
 @media (prefers-reduced-motion: reduce) {

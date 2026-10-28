@@ -3,7 +3,6 @@
    сборка в проекте отключена (pnpm-workspace.yaml, как у теста). Файл уже
    нужного размера, 720×960 (уменьшен 08.10.2026: 1,3 МБ -> 0,67 МБ). */
 import { CIFRY, SSYLKA_TEST } from "@/data/sayt";
-import { Shapka } from "./Shapka";
 
 // Первый экран. Макеты SolnceA (компьютер, 1440×900) и Telefon2 (телефон,
 // 390×1080), утверждены 03.10 и 05.10.2026. Солнце стоит на горизонте,
@@ -62,7 +61,6 @@ function Polosa() {
 export function PervyEkran() {
   return (
     <section className="relative overflow-hidden">
-      <Shapka />
 
       {/* ── Компьютер, от 1024 px ─────────────────────────────────── */}
       {/* Композиция макета 1440 px, пересчитанная в доли ширины (cqw - сотая

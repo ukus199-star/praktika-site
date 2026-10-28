@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // Шапка: имя, меню, «Записаться». На телефоне меню прячется за кнопку -
-// макет Telefon2. Шапка не липкая: в макете её нет при прокрутке.
+// макет Telefon2.
+//
+// С 28.10.2026 шапка липкая - просьба владелицы: меню и «Записаться» видны на
+// любом месте страницы. Поэтому она стоит в page.tsx над первым экраном, а не
+// внутри него: у первого экрана overflow-hidden, внутри него sticky не
+// работает. Как только страницу прокрутили, шапка ужимается по высоте и
+// получает тень - чтобы отделиться от текста, который уезжает под неё.
 
 const PUNKTY = [
   { href: "#obo-mne", tekst: "Обо мне" },
@@ -14,9 +20,26 @@ const PUNKTY = [
 
 export function Shapka() {
   const [otkryto, setOtkryto] = useState(false);
+  const [prokrucheno, setProkrucheno] = useState(false);
+
+  useEffect(() => {
+    const proverit = () => setProkrucheno(window.scrollY > 8);
+    proverit();
+    window.addEventListener("scroll", proverit, { passive: true });
+    return () => window.removeEventListener("scroll", proverit);
+  }, []);
 
   return (
-    <header className="relative z-20 mx-auto flex max-w-[1440px] max-lg:max-w-[640px] items-center justify-between gap-4 px-4 py-3 lg:px-[min(5.56vw,80px)] lg:py-6">
+    <div
+      className={`sticky top-0 z-30 bg-krem transition-shadow duration-200 ${
+        prokrucheno ? "shadow-[0_4px_16px_rgba(30,27,22,0.10)]" : ""
+      }`}
+    >
+    <header
+      className={`relative mx-auto flex max-w-[1440px] max-lg:max-w-[640px] items-center justify-between gap-4 px-4 py-3 transition-[padding] duration-200 lg:px-[min(5.56vw,80px)] ${
+        prokrucheno ? "lg:py-3" : "lg:py-6"
+      }`}
+    >
       <a
         href="#"
         className="text-base font-bold text-oliva no-underline lg:text-lg"
@@ -95,5 +118,6 @@ export function Shapka() {
         </nav>
       )}
     </header>
+    </div>
   );
 }

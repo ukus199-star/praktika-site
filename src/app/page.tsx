@@ -1,3 +1,4 @@
+import { Shapka } from "@/components/Shapka";
 import { PervyEkran } from "@/components/PervyEkran";
 import { Koleso } from "@/components/Koleso";
 import { BlokTest } from "@/components/BlokTest";
@@ -14,6 +15,8 @@ import { Podval } from "@/components/Podval";
 export default function Glavnaya() {
   return (
     <>
+      {/* Шапка липкая и потому снаружи первого экрана - см. Shapka.tsx. */}
+      <Shapka />
       <main>
         <PervyEkran />
         <Koleso />
