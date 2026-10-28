@@ -1,13 +1,41 @@
-// Блок «Первая встреча и вопросы». Макеты BlokVoprosy и BlokVoprosyTel,
-// правлены 08.10.2026 по разбору Impeccable. Солнце в карточке и пустое место
-// под ним для него убраны 20.10.2026 - решение владелицы: карточка по тексту.
+// Блок «Вопросы». Макеты BlokVoprosy и BlokVoprosyTel, правлены 08.10.2026 по
+// разбору Impeccable. До 28.10.2026 слева стояла оливковая карточка «Как
+// проходит первая встреча»; решение владелицы - она стала первым вопросом
+// списка, раскрытым сразу, а слева остался заголовок блока.
 //
 // Вопросы раскрываются штатными <details>: они работают без JavaScript,
 // с клавиатуры и сами сообщают экранному диктору, открыты или нет.
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 
-const VOPROSY = [
+const VOPROSY: { q: string; a: ReactNode }[] = [
+  {
+    q: "Как проходит первая встреча?",
+    a: (
+      <div className="flex flex-col gap-3">
+        <p className="m-0">
+          На первой встрече мы знакомимся. Вы рассказываете, что происходит, я
+          слушаю и спрашиваю. В конце говорю, как вижу вашу ситуацию и с чем
+          здесь можно работать, и мы договариваемся о постоянном времени
+          встреч.
+        </p>
+        <p className="m-0">
+          Терапия - это путь: изменения складываются постепенно, от встречи к
+          встрече. Сколько встреч понадобится именно вам, заранее сказать
+          невозможно - это индивидуально. Во многом это зависит от вашего
+          состояния и от того, как складываются наши отношения.
+        </p>
+        {/* Ссылка на контракт - как ссылки на сканы дипломов в «Обо мне». */}
+        <Link
+          href="/kontrakt"
+          className="-my-3 self-start py-3 text-oliva underline underline-offset-4"
+        >
+          психотерапевтический контракт
+        </Link>
+      </div>
+    ),
+  },
   { q: "Как часто встречаемся?", a: "В терапевтическом сеттинге рекомендуется встречаться раз в неделю, в определённое время. Регулярность важна: пропуски влияют на эффективность и ход работы." },
   { q: "Нужно ли включать камеру?", a: "Да. На онлайн-встречах мы видим друг друга - без этого работа по видеосвязи не получается." },
   { q: "Что если нужно перенести или отменить встречу?", a: "Предупредите заранее. Если до встречи остаётся меньше 24 часов, она оплачивается полностью: это время закреплено за вами, и занять его кем-то другим я уже не успею. Это правило - часть рамки терапии, оно одинаково для всех." },
@@ -18,51 +46,11 @@ const VOPROSY = [
 export function Voprosy() {
   return (
     <section className="overflow-hidden">
-      <div className="mx-auto flex max-w-[1440px] max-lg:max-w-[640px] flex-col gap-7 px-4 py-12 lg:flex-row lg:gap-12 xl:gap-20 lg:px-[min(5.56vw,80px)] lg:py-[72px]">
-        {/* Карточка свёрнута до заголовка, текст - по нажатию (28.10.2026,
-            просьба владелицы: в рамке было слишком много текста). Штатный
-            <details>, как у вопросов справа. */}
-        <details className="na-olive group self-start rounded-[20px] bg-oliva text-krem lg:w-[40%] xl:w-[480px] lg:shrink-0 lg:rounded-[22px]">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 lg:p-9 [&::-webkit-details-marker]:hidden">
-            <h2 className="m-0 text-[22px] leading-[1.2] font-extrabold lg:text-[30px]">
-              Как проходит первая встреча
-            </h2>
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-solnce text-xl text-tekst"
-            >
-              <span className="group-open:hidden">+</span>
-              <span className="hidden group-open:inline">−</span>
-            </span>
-          </summary>
-          <div className="-mt-3 flex flex-col gap-3 px-6 pb-6 lg:-mt-5 lg:gap-4 lg:px-9 lg:pb-9">
-          <p className="m-0 text-[15px] leading-[1.55] text-abzac-oliva lg:text-[17px] lg:leading-[1.6]">
-            На первой встрече мы знакомимся. Вы рассказываете, что происходит, я
-            слушаю и спрашиваю. В конце говорю, как вижу вашу ситуацию и с чем
-            здесь можно работать, и мы договариваемся о постоянном времени
-            встреч.
-          </p>
-          <p className="m-0 text-[15px] leading-[1.55] text-abzac-oliva lg:text-[17px] lg:leading-[1.6]">
-            Терапия - это путь: изменения складываются постепенно, от встречи к
-            встрече. Сколько встреч понадобится именно вам, заранее сказать
-            невозможно - это индивидуально. Во многом это зависит от вашего
-            состояния и от того, как складываются наши отношения.
-          </p>
-          {/* Ссылка на контракт - как ссылки на сканы дипломов в «Обо мне»:
-              небольшая, подчёркнутая, нажатие 44 px за счёт полей (28.10.2026). */}
-          <Link
-            href="/kontrakt"
-            className="-my-3 self-start py-3 text-[15px] text-krem underline underline-offset-4 lg:text-base"
-          >
-            психотерапевтический контракт
-          </Link>
-          </div>
-        </details>
-
+      <div className="mx-auto flex max-w-[1440px] max-lg:max-w-[640px] flex-col gap-2 px-4 py-12 lg:flex-row lg:gap-12 xl:gap-20 lg:px-[min(5.56vw,80px)] lg:py-[72px]">
+        <h2 className="m-0 text-[28px] font-extrabold lg:w-[40%] xl:w-[480px] lg:shrink-0 lg:text-[46px] lg:tracking-[-0.02em]">
+          Вопросы
+        </h2>
         <div className="flex flex-1 flex-col">
-          <h2 className="m-0 mb-2 text-[28px] font-extrabold lg:mb-6 lg:text-[46px] lg:tracking-[-0.02em]">
-            Вопросы
-          </h2>
           <div className="flex flex-col">
             {VOPROSY.map((v, k) => (
               <details key={v.q} open={k === 0} className="group border-t border-liniya">
