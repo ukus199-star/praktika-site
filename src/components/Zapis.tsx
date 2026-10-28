@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { TELEGRAM } from "@/data/sayt";
+import { TELEGRAM, WHATSAPP } from "@/data/sayt";
 
 // Блок «Запись». Макеты BlokZapis и BlokZapisTel, версия холста 47
 // (08.10.2026): круг с фото владелицы рядом с формой (на телефоне - под
@@ -85,14 +85,29 @@ function KrugFoto({ klass }: { klass: string }) {
   );
 }
 
-function KnopkaTelegram({ klass = "" }: { klass?: string }) {
+// Telegram - главная кнопка, WhatsApp под ней - контурная, второго плана
+// (28.10.2026, номер не показываем - решение владелицы).
+function KnopkiMessendzhery({ klass = "" }: { klass?: string }) {
   return (
-    <a
-      href={TELEGRAM.ssylka}
-      className={`${klass} flex min-h-[52px] items-center justify-center rounded-[14px] bg-oliva px-6 text-[15px] font-extrabold text-krem no-underline lg:text-[17px]`}
-    >
-      Написать в Telegram · {TELEGRAM.imya}
-    </a>
+    <div className={`${klass} flex w-full flex-col gap-3 lg:max-w-[420px]`}>
+      <a
+        href={TELEGRAM.ssylka}
+        className="flex min-h-[52px] items-center justify-center rounded-[14px] bg-oliva px-6 text-[15px] font-extrabold text-krem no-underline lg:text-[17px]"
+      >
+        Написать в Telegram · {TELEGRAM.imya}
+      </a>
+      <a
+        href={WHATSAPP.ssylka}
+        target="_blank"
+        rel="noopener"
+        className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-[14px] border-2 border-oliva px-6 text-[15px] font-extrabold text-oliva no-underline lg:text-[17px]"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" />
+        </svg>
+        Написать в WhatsApp
+      </a>
+    </div>
   );
 }
 
@@ -132,10 +147,10 @@ export function Zapis() {
           </h2>
           <p className="m-0 text-base leading-[1.55] text-abzac lg:mb-2 lg:text-lg lg:leading-[1.6]">
             {formaVklyuchena
-              ? "Оставьте контакты - я напишу, и мы договоримся о времени. Или напишите сами в Telegram."
-              : "Напишите мне в Telegram - договоримся о времени первой встречи."}
+              ? "Оставьте контакты - я напишу, и мы договоримся о времени. Или напишите сами в Telegram или WhatsApp."
+              : "Напишите мне в Telegram или WhatsApp - договоримся о времени первой встречи."}
           </p>
-          <KnopkaTelegram klass="lg:hidden" />
+          <KnopkiMessendzhery klass="lg:hidden" />
 
           {!formaVklyuchena ? null : sostoyanie === "uspekh" ? (
             <div role="status" className="na-olive flex flex-col gap-2 rounded-[20px] bg-oliva p-6 text-krem lg:p-8">
@@ -197,7 +212,7 @@ export function Zapis() {
 
         <div className="hidden flex-1 flex-col items-center justify-center gap-7 lg:flex">
           <KrugFoto klass="h-[300px] w-[300px] xl:h-[340px] xl:w-[340px]" />
-          <KnopkaTelegram />
+          <KnopkiMessendzhery />
         </div>
       </div>
     </section>

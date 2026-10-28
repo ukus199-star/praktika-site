@@ -1,4 +1,4 @@
-import { DOKUMENTY, INN, POCHTA, TELEGRAM } from "@/data/sayt";
+import { DOKUMENTY, INN, POCHTA, TELEGRAM, WHATSAPP } from "@/data/sayt";
 
 // Подвал на оливе. Макеты BlokZapis и BlokZapisTel. Ссылки - с зоной
 // нажатия от 44 px и промежутком (разбор Impeccable 08.10.2026).
@@ -23,6 +23,9 @@ export function Podval() {
         <div className="flex flex-col">
           <a href={TELEGRAM.ssylka} className={ssylka}>
             Telegram
+          </a>
+          <a href={WHATSAPP.ssylka} target="_blank" rel="noopener" className={ssylka}>
+            WhatsApp
           </a>
           <a href={`mailto:${POCHTA}`} className={ssylka}>
             {POCHTA}

@@ -232,8 +232,8 @@ export function Koleso() {
           {nomer}
           {opisanie}
           <div className="mt-1 flex items-center gap-3">
+            {/* Подпись «или листайте пальцем» убрана 28.10.2026 - решение владелицы. */}
             {strelki("h-[52px] w-[52px]")}
-            <div className="text-[13px] text-podpis">или листайте пальцем</div>
           </div>
           <NeRabotayu />
           <a href="#zapis" className="mt-2 flex min-h-11 items-center text-base font-bold underline-offset-[5px]">

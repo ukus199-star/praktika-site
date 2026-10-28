@@ -35,6 +35,12 @@ export const TELEGRAM = {
   ssylka: "https://t.me/ukusto",
 };
 
+/** WhatsApp - кнопка под Telegram в блоке записи (28.10.2026). Номер на
+ *  сайте не показывается, решение владелицы: ссылка сразу открывает чат. */
+export const WHATSAPP = {
+  ssylka: "https://wa.me/79162182965",
+};
+
 /** Почта в подвале. Какой ей быть - решается в фазе 4 вместе с тем, куда
  *  приходят заявки (в макете личная). */
 export const POCHTA = "ukus199@gmail.com";
