@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Дневник самонаблюдения: чувства, потребности и тревога в отношениях." />
+    <meta name="theme-color" content="#f6eedf" />
+    <title>Дневник самонаблюдения</title>
+    <link rel="stylesheet" href="/dnevnik-samonablyudeniya.css" />
+    <script src="/dnevnik-samonablyudeniya.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <h1>Дневник самонаблюдения</h1>
+        <p class="subtitle">Чувства, потребности и тревога в отношениях</p>
+        <p class="intro">
+          Выбери один эпизод, который хочется исследовать. Можно отмечать несколько вариантов,
+          пропускать вопросы и писать свои ответы. Здесь нет правильных или неправильных ответов.
+          Если наблюдение усиливает тревогу, можно остановиться.
+        </p>
+      </header>
+
+      <section class="storage-note" aria-labelledby="storage-title">
+        <h2 id="storage-title">Перед началом</h2>
+        <p>Можно отвечать выборочно и остановиться в любой момент.</p>
+        <details>
+          <summary>Как хранятся записи</summary>
+          <div class="details-copy">
+            <p>
+              Ответы не отправляются на сайт и не видны терапевту. Если нажать «Сохранить на этом
+              устройстве», запись останется в этом браузере на телефоне. Она не появится в другом
+              браузере или на другом устройстве.
+            </p>
+            <p>
+              Если телефоном или браузером пользуются другие люди, они могут открыть сохранённые
+              записи. Их можно скачать и удалить в любое время.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section id="episode-form" aria-label="Вопросы дневника">
+        <div class="date-field">
+          <label for="episode-date">Дата</label>
+          <input id="episode-date" name="date" type="date" />
+        </div>
+
+        <fieldset class="question">
+          <legend><span class="question-number">1</span>Что произошло?</legend>
+          <label for="event">Опиши ситуацию</label>
+          <textarea id="event" name="event" rows="3"></textarea>
+          <label for="known-facts">Что я знаю о ситуации наверняка, без предположений?</label>
+          <textarea id="known-facts" name="known-facts" rows="3"></textarea>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="question-number">2</span>Что я замечаю в теле?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="body" value="Напряжение" /><span>Напряжение</span></label>
+            <label class="choice"><input type="checkbox" name="body" value="Тяжесть" /><span>Тяжесть</span></label>
+            <label class="choice"><input type="checkbox" name="body" value="Сжатие" /><span>Сжатие</span></label>
+            <label class="choice"><input type="checkbox" name="body" value="Учащённое сердцебиение" /><span>Учащённое сердцебиение</span></label>
+            <label class="choice"><input type="checkbox" name="body" value="Пустота" /><span>Пустота</span></label>
+            <label class="choice"><input type="checkbox" name="body" value="Ком в горле" /><span>Ком в горле</span></label>
+            <label class="choice"><input type="checkbox" name="body" value="Беспокойство" /><span>Беспокойство</span></label>
+            <label class="choice"><input type="checkbox" name="body" value="Ничего определённого" /><span>Ничего определённого</span></label>
+          </div>
+          <label for="body-other">Другое</label>
+          <input id="body-other" name="body-other" type="text" autocomplete="off" />
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="question-number">3</span>Что я чувствую?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="feelings" value="Тревогу" /><span>Тревогу</span></label>
+            <label class="choice"><input type="checkbox" name="feelings" value="Страх" /><span>Страх</span></label>
+            <label class="choice"><input type="checkbox" name="feelings" value="Злость" /><span>Злость</span></label>
+            <label class="choice"><input type="checkbox" name="feelings" value="Обиду" /><span>Обиду</span></label>
+            <label class="choice"><input type="checkbox" name="feelings" value="Грусть" /><span>Грусть</span></label>
+            <label class="choice"><input type="checkbox" name="feelings" value="Тоску" /><span>Тоску</span></label>
+            <label class="choice"><input type="checkbox" name="feelings" value="Одиночество" /><span>Одиночество</span></label>
+            <label class="choice"><input type="checkbox" name="feelings" value="Ревность" /><span>Ревность</span></label>
+            <label class="choice"><input type="checkbox" name="feelings" value="Стыд" /><span>Стыд</span></label>
+            <label class="choice"><input type="checkbox" name="feelings" value="Беспомощность" /><span>Беспомощность</span></label>
+            <label class="choice"><input type="checkbox" name="feelings" value="Растерянность" /><span>Растерянность</span></label>
+            <label class="choice"><input type="checkbox" name="feelings" value="Пока не понимаю" /><span>Пока не понимаю</span></label>
+          </div>
+          <label for="feelings-other">Другое</label>
+          <input id="feelings-other" name="feelings-other" type="text" autocomplete="off" />
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="question-number">4</span>Какие мысли и фантазии появляются?</legend>
+          <label for="thoughts">Я думаю, что… / Я боюсь, что…</label>
+          <textarea id="thoughts" name="thoughts" rows="4"></textarea>
+        </fieldset>
+
+        <div class="section-break">
+          <h2>От переживания к потребности</h2>
+        </div>
+
+        <fieldset class="question">
+          <legend><span class="question-number">5</span>Что мне хочется сделать?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="actions" value="Написать или позвонить" /><span>Написать или позвонить</span></label>
+            <label class="choice"><input type="checkbox" name="actions" value="Проверить, чем он занят" /><span>Проверить, чем он занят</span></label>
+            <label class="choice"><input type="checkbox" name="actions" value="Получить подтверждение чувств" /><span>Получить подтверждение чувств</span></label>
+            <label class="choice"><input type="checkbox" name="actions" value="Задать вопросы" /><span>Задать вопросы</span></label>
+            <label class="choice"><input type="checkbox" name="actions" value="Отдалиться" /><span>Отдалиться</span></label>
+            <label class="choice"><input type="checkbox" name="actions" value="Предъявить претензию" /><span>Предъявить претензию</span></label>
+            <label class="choice"><input type="checkbox" name="actions" value="Продолжать анализировать" /><span>Продолжать анализировать</span></label>
+            <label class="choice"><input type="checkbox" name="actions" value="Пока не понимаю" /><span>Пока не понимаю</span></label>
+          </div>
+          <label for="actions-other">Другое</label>
+          <input id="actions-other" name="actions-other" type="text" autocomplete="off" />
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="question-number">6</span>Что я надеюсь получить от этого действия?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="hopes" value="Облегчение" /><span>Облегчение</span></label>
+            <label class="choice"><input type="checkbox" name="hopes" value="Определённость" /><span>Определённость</span></label>
+            <label class="choice"><input type="checkbox" name="hopes" value="Ощущение безопасности" /><span>Ощущение безопасности</span></label>
+            <label class="choice"><input type="checkbox" name="hopes" value="Подтверждение значимости" /><span>Подтверждение значимости</span></label>
+            <label class="choice"><input type="checkbox" name="hopes" value="Ощущение близости" /><span>Ощущение близости</span></label>
+            <label class="choice"><input type="checkbox" name="hopes" value="Уверенность в честности" /><span>Уверенность в честности</span></label>
+            <label class="choice"><input type="checkbox" name="hopes" value="Возможность заметить опасность" /><span>Возможность заметить опасность</span></label>
+            <label class="choice"><input type="checkbox" name="hopes" value="Пока не понимаю" /><span>Пока не понимаю</span></label>
+          </div>
+          <label for="hopes-other">Другое</label>
+          <input id="hopes-other" name="hopes-other" type="text" autocomplete="off" />
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="question-number">7</span>В чём я сейчас нуждаюсь?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="needs" value="В близости" /><span>В близости</span></label>
+            <label class="choice"><input type="checkbox" name="needs" value="В ясности" /><span>В ясности</span></label>
+            <label class="choice"><input type="checkbox" name="needs" value="В честности" /><span>В честности</span></label>
+            <label class="choice"><input type="checkbox" name="needs" value="В поддержке" /><span>В поддержке</span></label>
+            <label class="choice"><input type="checkbox" name="needs" value="В предсказуемости" /><span>В предсказуемости</span></label>
+            <label class="choice"><input type="checkbox" name="needs" value="В безопасности" /><span>В безопасности</span></label>
+            <label class="choice"><input type="checkbox" name="needs" value="В уважении" /><span>В уважении</span></label>
+            <label class="choice"><input type="checkbox" name="needs" value="В свободе выбора" /><span>В свободе выбора</span></label>
+            <label class="choice"><input type="checkbox" name="needs" value="В отдыхе" /><span>В отдыхе</span></label>
+            <label class="choice"><input type="checkbox" name="needs" value="Пока не понимаю" /><span>Пока не понимаю</span></label>
+          </div>
+          <label for="needs-other">Другое</label>
+          <input id="needs-other" name="needs-other" type="text" autocomplete="off" />
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="question-number">8</span>Как я могу сейчас о себе позаботиться?</legend>
+          <label for="care">Что зависит от меня? О чём я могу попросить? Что поможет мне сейчас, даже если тревога не исчезнет полностью?</label>
+          <textarea id="care" name="care" rows="4"></textarea>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="button button-primary" id="save-entry" type="button">Сохранить на этом устройстве</button>
+          <button class="button button-secondary" id="download-current" type="button">Скачать запись</button>
+          <button class="button button-quiet" id="clear-form" type="button">Очистить поля</button>
+        </div>
+        <p id="save-status" class="status-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="saved-section" aria-labelledby="saved-title">
+        <div class="saved-heading">
+          <h2 id="saved-title">Сохранённые эпизоды</h2>
+          <button class="button button-quiet" id="download-all" type="button" hidden>Скачать все</button>
+        </div>
+        <p id="empty-state" class="empty-state">Здесь появятся записи, которые ты решила сохранить на этом устройстве.</p>
+        <div id="entry-list" class="entry-list"></div>
+        <button class="button button-quiet delete-all" id="delete-all" type="button" hidden>Удалить все сохранённые записи</button>
+      </section>
+
+      <footer class="page-footer">
+        <p>Можно возвращаться к вопросам выборочно. Не обязательно заполнять дневник каждый раз, когда возникает тревога.</p>
+      </footer>
+    </main>
+  </body>
+</html>
