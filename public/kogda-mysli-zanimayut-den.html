@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Короткое упражнение для самонаблюдения, если мысли занимают много внимания." />
+    <meta name="theme-color" content="#f6eedf" />
+    <title>Когда мысли занимают весь день</title>
+    <link rel="stylesheet" href="/dnevnik-samonablyudeniya.css" />
+    <script src="/kogda-mysli-zanimayut-den.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <h1>Когда мысли занимают весь день</h1>
+        <p class="subtitle">Небольшое упражнение для самонаблюдения</p>
+        <p class="intro">
+          Если мысли о ком-то снова и снова возвращаются, можно остановиться и заметить, что происходит с Вами
+          и с Вашим днём. Не нужно заставлять себя перестать думать или обязательно успокоиться. Достаточно одного
+          эпизода и нескольких коротких фраз. Можно пропустить любой вопрос или остановиться в любой момент.
+        </p>
+      </header>
+
+      <section class="storage-note" aria-labelledby="storage-title">
+        <h2 id="storage-title">Перед началом</h2>
+        <p>Ответы автоматически сохраняются в этом браузере на этом устройстве. Если браузер не сможет их сохранить, появится сообщение.</p>
+        <details>
+          <summary>Как хранятся ответы</summary>
+          <div class="details-copy">
+            <p>
+              Ответы сохраняются только в браузере на этом устройстве. Они не отправляются на сайт и не видны
+              терапевту через эту страницу. В другом браузере или на другом устройстве ответов не будет.
+            </p>
+            <p>
+              Если устройством пользуются другие люди, они могут увидеть сохранённые ответы. Их можно скачать
+              или удалить в любое время.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <form id="workbook-form" novalidate>
+        <fieldset class="question">
+          <legend><span class="question-number">1</span>Один недавний эпизод</legend>
+          <p>Вспомните один момент, когда мысли занимали много внимания.</p>
+
+          <label for="moment-before">Что происходило прямо перед этим?</label>
+          <textarea id="moment-before" name="moment-before" rows="3"></textarea>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="question-number">2</span>Что я замечаю внутри?</legend>
+          <p>Не нужно объяснять, почему это возникло. Можно записать только то, что Вы замечаете сейчас.</p>
+
+          <label for="thought">Какая мысль звучит?</label>
+          <textarea id="thought" name="thought" rows="3"></textarea>
+
+          <label for="feeling">Какое чувство Вы замечаете? Можно написать несколько или «не знаю».</label>
+          <textarea id="feeling" name="feeling" rows="3"></textarea>
+
+          <label for="body">Что Вы замечаете в теле?</label>
+          <textarea id="body" name="body" rows="3"></textarea>
+
+          <label for="urge">Чего Вам хочется сделать прямо сейчас?</label>
+          <textarea id="urge" name="urge" rows="3"></textarea>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="question-number">3</span>Как это влияет на мой день?</legend>
+
+          <label for="day-impact">Что стало труднее делать? Что Вы отложили? Что всё же удалось продолжить?</label>
+          <textarea id="day-impact" name="day-impact" rows="4"></textarea>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="question-number">4</span>Короткая пауза</legend>
+          <p>
+            Почувствуйте опору под ногами. Назовите про себя три предмета, которые видите, два звука, которые слышите,
+            и одно ощущение в теле, например опору спины. Если Вам приятно, добавьте несколько спокойных выдохов.
+            Не нужно менять дыхание. Если внимание к дыханию усиливает дискомфорт, пропустите эту часть.
+          </p>
+
+          <label for="after-pause">Что Вы заметили после паузы? Можно ответить: «пока ничего».</label>
+          <textarea id="after-pause" name="after-pause" rows="3"></textarea>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="question-number">5</span>Один небольшой шаг</legend>
+          <p>Выберите что-нибудь посильное для ближайших десяти минут. Это может быть маленькое дело или забота о себе.</p>
+
+          <label for="next-step">Мой следующий шаг:</label>
+          <textarea id="next-step" name="next-step" rows="2"></textarea>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="question-number">6</span>После этого</legend>
+
+          <label for="what-managed">Что получилось сделать?</label>
+          <textarea id="what-managed" name="what-managed" rows="3"></textarea>
+
+          <label for="what-notice-now">Что Вы замечаете в себе сейчас?</label>
+          <textarea id="what-notice-now" name="what-notice-now" rows="3"></textarea>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="button button-primary" id="download-answers" type="button">Скачать ответы</button>
+          <button class="button button-quiet button-danger" id="clear-answers" type="button">Очистить все ответы</button>
+        </div>
+        <p id="save-status" class="status-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <footer class="page-footer">
+        <p>Если захочется обсудить упражнение на встрече, можно принести один ответ. Делиться всеми записями не обязательно.</p>
+      </footer>
+    </main>
+  </body>
+</html>
