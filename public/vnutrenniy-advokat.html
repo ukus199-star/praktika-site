@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Тетрадка для работы с самокритикой: заметить внутреннего критика и сформулировать более справедливый ответ." />
+    <meta name="theme-color" content="#f6eedf" />
+    <title>Внутренний адвокат - рабочая тетрадка</title>
+    <link rel="stylesheet" href="/dnevnik-samonablyudeniya.css" />
+    <style>
+      .intro { margin-bottom: 16px; }
+      .privacy-note {
+        margin: 4px 0 22px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--surface-muted);
+        color: var(--body);
+      }
+      .privacy-note p:last-child { margin-bottom: 0; }
+      .question {
+        min-width: 0;
+        margin: 0;
+        padding: 23px 0 24px;
+        border: 0;
+        border-top: 1px solid var(--line);
+      }
+      .question > p { color: var(--body); }
+      .question-title {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        width: 100%;
+        margin: 0;
+        padding: 0 0 15px;
+        color: var(--ink);
+        font-size: 1.12rem;
+        line-height: 1.35;
+        font-weight: 800;
+      }
+      .question h3 {
+        margin: 17px 0 5px;
+        color: var(--ink);
+        font-size: 1rem;
+        line-height: 1.4;
+        font-weight: 750;
+      }
+      .answer-lines {
+        display: grid;
+        grid-template-rows: repeat(3, 27px);
+        margin: 5px 0 12px;
+      }
+      .answer-lines span { display: block; border-bottom: 1px solid var(--line); }
+      .answer-lines.short { grid-template-rows: repeat(2, 27px); }
+      .answer-lines.tall { grid-template-rows: repeat(4, 27px); }
+      .rating-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 22px;
+        margin: 10px 0 14px;
+        color: var(--body);
+      }
+      .quote-space {
+        min-height: 58px;
+        margin: 8px 0 15px;
+        padding: 10px 13px;
+        border-radius: 12px;
+        background: var(--surface-muted);
+        color: var(--body);
+      }
+      .print-page-break { display: none; }
+      .page-footer { margin-top: 18px; }
+      .page-footer p + p { margin-top: 8px; }
+
+      @media (min-width: 560px) {
+        .privacy-note { padding: 18px 22px; }
+      }
+
+      @media print {
+        body { background: #fff; font-size: 11pt; }
+        .page-shell { width: 100%; padding: 0; }
+        .page-header { padding: 0 0 12px; }
+        h1 { font-size: 25pt; }
+        .subtitle { margin-bottom: 10px; font-size: 12pt; }
+        .privacy-note { padding: 10px 13px; border-radius: 0; }
+        .question { padding: 12px 0 13px; }
+        .question-title { padding-bottom: 8px; font-size: 12pt; }
+        .question h3 { margin-top: 10px; font-size: 10.5pt; }
+        .answer-lines { grid-template-rows: repeat(3, 21px); margin-bottom: 7px; }
+        .answer-lines.short { grid-template-rows: repeat(2, 21px); }
+        .answer-lines.tall { grid-template-rows: repeat(4, 21px); }
+        .quote-space { min-height: 46px; border-radius: 0; }
+        .print-page-break { display: block; break-before: page; page-break-before: always; }
+        .page-footer { margin-top: 12px; }
+        .form-actions { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <h1>Внутренний адвокат</h1>
+        <p class="subtitle">Тетрадка для ситуаций, когда критик звучит громко</p>
+        <p class="intro">
+          Здесь не нужно доказывать, что критик полностью неправ, или заставлять себя думать позитивно.
+          Можно заметить его слова, отделить факты от догадок и добавить ещё одну позицию - спокойную,
+          внимательную к фактам и на Вашей стороне.
+        </p>
+        <p class="intro">
+          Внутренний адвокат не льстит и не говорит, что всё прекрасно. Он помогает увидеть всю картину,
+          не превращая ошибку, внешность или неловкий момент в приговор о Вашей ценности.
+        </p>
+      </header>
+
+      <aside class="privacy-note" aria-label="Перед началом">
+        <p><strong>Перед началом.</strong> Выберите один эпизод средней сложности, не самый болезненный. Можно пропустить любой вопрос или остановиться в любой момент.</p>
+        <p>Эта страница не собирает ответы. Их можно записать на бумаге или распечатать страницу и заполнить её. Если напряжение становится слишком сильным, сделайте паузу и обсудите упражнение с терапевтом.</p>
+      </aside>
+
+      <div class="form-actions">
+        <button class="button button-primary" type="button" onclick="window.print()">Распечатать или сохранить PDF</button>
+      </div>
+
+      <section class="question" aria-labelledby="question-title-1">
+        <h2 class="question-title" id="question-title-1"><span class="question-number">1</span>Что произошло?</h2>
+        <p>Опишите один недавний эпизод. Сначала - только то, что могла бы зафиксировать камера.</p>
+        <h3>Где я был(а), кто присутствовал и что произошло?</h3>
+        <div class="answer-lines tall" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <h3>Что я предположил(а) о себе или о том, что подумали другие?</h3>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+      </section>
+
+      <section class="question" aria-labelledby="question-title-2">
+        <h2 class="question-title" id="question-title-2"><span class="question-number">2</span>Что сказал критик?</h2>
+        <p>Запишите фразу, образ или воспоминание как можно ближе к тому, как они возникли.</p>
+        <div class="quote-space">«________________________________________________________________________»</div>
+        <div class="rating-line">
+          <span>Насколько я верю этой мысли сейчас? ____ из 100</span>
+          <span>Насколько сильны чувства? ____ из 100</span>
+        </div>
+        <h3>Что я почувствовал(а)? Что заметил(а) в теле?</h3>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3>Чего мне захотелось сделать или не делать?</h3>
+        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+      </section>
+
+      <div class="print-page-break" aria-hidden="true"></div>
+
+      <section class="question" aria-labelledby="question-title-3">
+        <h2 class="question-title" id="question-title-3"><span class="question-number">3</span>Как критик влияет на меня?</h2>
+        <p>Не обязательно знать наверняка, зачем он так говорит. Можно предположить.</p>
+        <h3>От чего критик, возможно, пытается меня уберечь?</h3>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3>Что его способ критиковать даёт мне в ближайший момент? А чего стоит позже?</h3>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3>Если сохранить полезное намерение критика, но убрать унижение, что останется?</h3>
+        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+      </section>
+
+      <section class="question" aria-labelledby="question-title-4">
+        <h2 class="question-title" id="question-title-4"><span class="question-number">4</span>Проверка обвинения</h2>
+        <p>Не нужно доказывать, что критик полностью ошибается. Ищите более полную картину.</p>
+        <h3>Какие конкретные факты поддерживают эту мысль?</h3>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3>Какие факты или детали в неё не помещаются? Что я пока не знаю наверняка?</h3>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3>Есть ли другое правдоподобное объяснение? Если часть мысли верна, что ещё тоже верно?</h3>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3>Применяю ли я к себе правило, которого не стал(а) бы требовать от близкого человека?</h3>
+        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+      </section>
+
+      <div class="print-page-break" aria-hidden="true"></div>
+
+      <section class="question" aria-labelledby="question-title-5">
+        <h2 class="question-title" id="question-title-5"><span class="question-number">5</span>Слово внутреннему адвокату</h2>
+        <p>Представьте защитника, который хочет для Вас справедливости. Он не льстит и не отрицает трудности: он уточняет факты, учитывает контекст и не нападает на Вашу личность.</p>
+        <h3>Что он попросил бы заметить? Какую важную часть истории критик пропускает?</h3>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3>Как звучала бы честная обратная связь без оскорблений и приговора о моей ценности?</h3>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3>Что я сказал(а) бы близкому человеку, если бы он оказался в такой ситуации?</h3>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3>Какую короткую фразу защитник мог бы сказать мне сейчас?</h3>
+        <div class="quote-space">«________________________________________________________________________»</div>
+        <p>Насколько я верю этой фразе? ____ из 100</p>
+      </section>
+
+      <section class="question" aria-labelledby="question-title-6">
+        <h2 class="question-title" id="question-title-6"><span class="question-number">6</span>Если критик нападает на внешность, уверенность или успех</h2>
+        <p>Выберите только те вопросы, которые подходят к этому эпизоду.</p>
+
+        <h3>Когда критик нападает на внешность</h3>
+        <p>Какую конкретную деталь он превращает в общий вывод о моей ценности? Как описать её нейтрально, без оценки всей своей личности? Если сегодня не обязательно полюбить свою внешность, какое уважительное отношение к себе всё же возможно?</p>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+
+        <h3>Когда критик нападает на мою уверенность</h3>
+        <p>Что я предполагаю о мыслях других людей и что наблюдаю на самом деле? Обязана ли уверенность появиться до действия? Какой небольшой шаг я могу сделать, даже если волнуюсь?</p>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+
+        <h3>Когда критик объявляет меня неуспешным человеком</h3>
+        <p>Какого результата я хотел(а) и от чего он зависел? Что я сделал(а), чему научился(лась) или выдержал(а), независимо от результата? Какой следующий шаг поможет учесть опыт без самонаказания?</p>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+      </section>
+
+      <div class="print-page-break" aria-hidden="true"></div>
+
+      <section class="question" aria-labelledby="question-title-7">
+        <h2 class="question-title" id="question-title-7"><span class="question-number">7</span>Маленький шаг перед другими людьми</h2>
+        <p>Эта часть необязательна. Выберите только небольшой, безопасный и посильный шаг; если нужно, обсудите его с терапевтом.</p>
+        <h3>В похожей ситуации я боюсь, что произойдёт:</h3>
+        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+        <p>Насколько я уверен(а), что это произойдёт? ____ из 100</p>
+        <h3>Что я готов(а) попробовать, даже если уверенности пока мало?</h3>
+        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+        <h3>Что произошло на самом деле? Запишите наблюдаемые факты, без оценок себя.</h3>
+        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3>Что я узнал(а) о ситуации, своих возможностях или прогнозе критика?</h3>
+        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+      </section>
+
+      <section class="question" aria-labelledby="question-title-8">
+        <h2 class="question-title" id="question-title-8"><span class="question-number">8</span>Завершение</h2>
+        <div class="rating-line">
+          <span>Насколько я верю исходной мысли сейчас? ____ из 100</span>
+          <span>Что я чувствую и насколько сильно? __________________ ____ из 100</span>
+        </div>
+        <h3>Что изменилось в моей позиции? Что осталось трудным?</h3>
+        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+        <h3>Какую одну фразу я хочу взять с собой?</h3>
+        <div class="quote-space">«________________________________________________________________________»</div>
+        <h3>Как я могу поддержать себя после этого упражнения?</h3>
+        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+        <p>Цель не в том, чтобы сразу почувствовать себя хорошо. Достаточно, если рядом с голосом критика появилось ещё одно, более справедливое мнение.</p>
+      </section>
+
+      <footer class="page-footer">
+        <p>Если захочется обсудить упражнение на встрече, можно принести один ответ. Делиться всеми записями не обязательно.</p>
+      </footer>
+    </main>
+  </body>
+</html>
