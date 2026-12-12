@@ -8,6 +8,7 @@
     <meta name="theme-color" content="#f6eedf" />
     <title>Внутренний адвокат - рабочая тетрадка</title>
     <link rel="stylesheet" href="/dnevnik-samonablyudeniya.css" />
+    <script src="/vnutrenniy-advokat.js" defer></script>
     <style>
       .intro { margin-bottom: 16px; }
       .privacy-note {
@@ -45,28 +46,52 @@
         line-height: 1.4;
         font-weight: 750;
       }
-      .answer-lines {
-        display: grid;
-        grid-template-rows: repeat(3, 27px);
+      .answer-field {
+        display: block;
         margin: 5px 0 12px;
+        background: var(--surface);
       }
-      .answer-lines span { display: block; border-bottom: 1px solid var(--line); }
-      .answer-lines.short { grid-template-rows: repeat(2, 27px); }
-      .answer-lines.tall { grid-template-rows: repeat(4, 27px); }
+      .answer-field--short { min-height: 68px; }
+      .answer-field--tall { min-height: 148px; }
+      .answer-field--quote {
+        min-height: 72px;
+        background: var(--surface-muted);
+      }
       .rating-line {
         display: flex;
         flex-wrap: wrap;
-        gap: 5px 22px;
+        align-items: center;
+        gap: 12px 22px;
         margin: 10px 0 14px;
         color: var(--body);
       }
-      .quote-space {
-        min-height: 58px;
-        margin: 8px 0 15px;
-        padding: 10px 13px;
-        border-radius: 12px;
-        background: var(--surface-muted);
+      .rating-field {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 8px;
+        max-width: 100%;
         color: var(--body);
+      }
+      .rating-field input[type="number"] {
+        width: 82px;
+        min-height: 44px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        padding: 7px 9px;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .rating-field input[type="text"] { width: min(100%, 220px); }
+      .form-actions--bottom { margin-top: 16px; }
+      .status-message { max-width: 68ch; }
+      .question .rating-field { margin: 6px 0 12px; }
+      .question .rating-line .rating-field { margin: 0; }
+      .form-actions + .status-message { margin-top: 0; }
+      .privacy-note p { max-width: 70ch; }
+      .answer-field:focus-visible, .rating-field input:focus-visible {
+        outline: 3px solid var(--olive);
+        outline-offset: 3px;
       }
       .print-page-break { display: none; }
       .page-footer { margin-top: 18px; }
@@ -86,13 +111,29 @@
         .question { padding: 12px 0 13px; }
         .question-title { padding-bottom: 8px; font-size: 12pt; }
         .question h3 { margin-top: 10px; font-size: 10.5pt; }
-        .answer-lines { grid-template-rows: repeat(3, 21px); margin-bottom: 7px; }
-        .answer-lines.short { grid-template-rows: repeat(2, 21px); }
-        .answer-lines.tall { grid-template-rows: repeat(4, 21px); }
-        .quote-space { min-height: 46px; border-radius: 0; }
+        .answer-field {
+          min-height: 62px;
+          margin-bottom: 7px;
+          border: 0;
+          border-bottom: 1px solid #93866e;
+          border-radius: 0;
+          padding: 5px 0;
+          background: #fff;
+          color: #1e1b16;
+          resize: none;
+        }
+        .answer-field--short { min-height: 42px; }
+        .answer-field--tall { min-height: 84px; }
+        .answer-field--quote { min-height: 42px; }
+        .rating-field input {
+          border: 0 !important;
+          border-bottom: 1px solid #93866e !important;
+          border-radius: 0 !important;
+          background: #fff !important;
+        }
         .print-page-break { display: block; break-before: page; page-break-before: always; }
         .page-footer { margin-top: 12px; }
-        .form-actions { display: none; }
+        .form-actions, .status-message { display: none; }
       }
     </style>
   </head>
@@ -114,34 +155,44 @@
 
       <aside class="privacy-note" aria-label="Перед началом">
         <p><strong>Перед началом.</strong> Выберите один эпизод средней сложности, не самый болезненный. Можно пропустить любой вопрос или остановиться в любой момент.</p>
-        <p>Эта страница не собирает ответы. Их можно записать на бумаге или распечатать страницу и заполнить её. Если напряжение становится слишком сильным, сделайте паузу и обсудите упражнение с терапевтом.</p>
+        <p>Поля можно заполнить прямо здесь. Ответы сохраняются в сессионном хранилище этой вкладки, чтобы пережить обновление страницы, и не отправляются на сервер сайта. Обычно они удаляются после закрытия вкладки. Если к открытому устройству есть доступ у других людей, они могут увидеть записи. Скачанный файл останется на устройстве до удаления. Не указывайте данные, по которым можно узнать Вас или другого человека.</p>
+        <p>Если напряжение становится слишком сильным, сделайте паузу и обсудите упражнение с терапевтом.</p>
       </aside>
 
-      <div class="form-actions">
-        <button class="button button-primary" type="button" onclick="window.print()">Распечатать или сохранить PDF</button>
-      </div>
+      <div id="workbook" class="workbook">
+        <div class="form-actions" role="group" aria-label="Действия с тетрадкой">
+          <button class="button button-primary" type="button" data-action="download">Скачать ответы (.txt)</button>
+          <button class="button button-secondary" type="button" data-action="clear">Очистить ответы</button>
+        </div>
+        <p class="status-message" data-status role="status" aria-live="polite"></p>
 
       <section class="question" aria-labelledby="question-title-1">
         <h2 class="question-title" id="question-title-1"><span class="question-number">1</span>Что произошло?</h2>
         <p>Опишите один недавний эпизод. Сначала - только то, что могла бы зафиксировать камера.</p>
         <h3>Где я был(а), кто присутствовал и что произошло?</h3>
-        <div class="answer-lines tall" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <textarea id="answer-01" class="answer-field answer-field--tall" data-answer data-label="Где я был(а), кто присутствовал и что произошло?" aria-label="Где я был(а), кто присутствовал и что произошло?" rows="4"></textarea>
         <h3>Что я предположил(а) о себе или о том, что подумали другие?</h3>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-02" class="answer-field" data-answer data-label="Что я предположил(а) о себе или о том, что подумали другие?" aria-label="Что я предположил(а) о себе или о том, что подумали другие?" rows="3"></textarea>
       </section>
 
       <section class="question" aria-labelledby="question-title-2">
         <h2 class="question-title" id="question-title-2"><span class="question-number">2</span>Что сказал критик?</h2>
         <p>Запишите фразу, образ или воспоминание как можно ближе к тому, как они возникли.</p>
-        <div class="quote-space">«________________________________________________________________________»</div>
+        <textarea id="quote-critic" class="answer-field answer-field--quote" data-answer data-label="Фраза внутреннего критика" aria-label="Фраза внутреннего критика" rows="2"></textarea>
         <div class="rating-line">
-          <span>Насколько я верю этой мысли сейчас? ____ из 100</span>
-          <span>Насколько сильны чувства? ____ из 100</span>
+          <label class="rating-field">Насколько я верю этой мысли сейчас?
+            <input id="rating-q2-belief" type="number" min="0" max="100" step="1" inputmode="numeric" data-answer data-label="Насколько я верю этой мысли сейчас?">
+            <span>из 100</span>
+          </label>
+          <label class="rating-field">Насколько сильны чувства?
+            <input id="rating-q2-feeling" type="number" min="0" max="100" step="1" inputmode="numeric" data-answer data-label="Насколько сильны чувства?">
+            <span>из 100</span>
+          </label>
         </div>
         <h3>Что я почувствовал(а)? Что заметил(а) в теле?</h3>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-03" class="answer-field" data-answer data-label="Что я почувствовал(а)? Что заметил(а) в теле?" aria-label="Что я почувствовал(а)? Что заметил(а) в теле?" rows="3"></textarea>
         <h3>Чего мне захотелось сделать или не делать?</h3>
-        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+        <textarea id="answer-04" class="answer-field answer-field--short" data-answer data-label="Чего мне захотелось сделать или не делать?" aria-label="Чего мне захотелось сделать или не делать?" rows="2"></textarea>
       </section>
 
       <div class="print-page-break" aria-hidden="true"></div>
@@ -150,24 +201,24 @@
         <h2 class="question-title" id="question-title-3"><span class="question-number">3</span>Как критик влияет на меня?</h2>
         <p>Не обязательно знать наверняка, зачем он так говорит. Можно предположить.</p>
         <h3>От чего критик, возможно, пытается меня уберечь?</h3>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-05" class="answer-field" data-answer data-label="От чего критик, возможно, пытается меня уберечь?" aria-label="От чего критик, возможно, пытается меня уберечь?" rows="3"></textarea>
         <h3>Что его способ критиковать даёт мне в ближайший момент? А чего стоит позже?</h3>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-06" class="answer-field" data-answer data-label="Что его способ критиковать даёт мне в ближайший момент? А чего стоит позже?" aria-label="Что его способ критиковать даёт мне в ближайший момент? А чего стоит позже?" rows="3"></textarea>
         <h3>Если сохранить полезное намерение критика, но убрать унижение, что останется?</h3>
-        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+        <textarea id="answer-07" class="answer-field answer-field--short" data-answer data-label="Если сохранить полезное намерение критика, но убрать унижение, что останется?" aria-label="Если сохранить полезное намерение критика, но убрать унижение, что останется?" rows="2"></textarea>
       </section>
 
       <section class="question" aria-labelledby="question-title-4">
         <h2 class="question-title" id="question-title-4"><span class="question-number">4</span>Проверка обвинения</h2>
         <p>Не нужно доказывать, что критик полностью ошибается. Ищите более полную картину.</p>
         <h3>Какие конкретные факты поддерживают эту мысль?</h3>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-08" class="answer-field" data-answer data-label="Какие конкретные факты поддерживают эту мысль?" aria-label="Какие конкретные факты поддерживают эту мысль?" rows="3"></textarea>
         <h3>Какие факты или детали в неё не помещаются? Что я пока не знаю наверняка?</h3>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-09" class="answer-field" data-answer data-label="Какие факты или детали в неё не помещаются? Что я пока не знаю наверняка?" aria-label="Какие факты или детали в неё не помещаются? Что я пока не знаю наверняка?" rows="3"></textarea>
         <h3>Есть ли другое правдоподобное объяснение? Если часть мысли верна, что ещё тоже верно?</h3>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-10" class="answer-field" data-answer data-label="Есть ли другое правдоподобное объяснение? Если часть мысли верна, что ещё тоже верно?" aria-label="Есть ли другое правдоподобное объяснение? Если часть мысли верна, что ещё тоже верно?" rows="3"></textarea>
         <h3>Применяю ли я к себе правило, которого не стал(а) бы требовать от близкого человека?</h3>
-        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+        <textarea id="answer-11" class="answer-field answer-field--short" data-answer data-label="Применяю ли я к себе правило, которого не стал(а) бы требовать от близкого человека?" aria-label="Применяю ли я к себе правило, которого не стал(а) бы требовать от близкого человека?" rows="2"></textarea>
       </section>
 
       <div class="print-page-break" aria-hidden="true"></div>
@@ -176,14 +227,17 @@
         <h2 class="question-title" id="question-title-5"><span class="question-number">5</span>Слово внутреннему адвокату</h2>
         <p>Представьте защитника, который хочет для Вас справедливости. Он не льстит и не отрицает трудности: он уточняет факты, учитывает контекст и не нападает на Вашу личность.</p>
         <h3>Что он попросил бы заметить? Какую важную часть истории критик пропускает?</h3>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-12" class="answer-field" data-answer data-label="Что он попросил бы заметить? Какую важную часть истории критик пропускает?" aria-label="Что он попросил бы заметить? Какую важную часть истории критик пропускает?" rows="3"></textarea>
         <h3>Как звучала бы честная обратная связь без оскорблений и приговора о моей ценности?</h3>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-13" class="answer-field" data-answer data-label="Как звучала бы честная обратная связь без оскорблений и приговора о моей ценности?" aria-label="Как звучала бы честная обратная связь без оскорблений и приговора о моей ценности?" rows="3"></textarea>
         <h3>Что я сказал(а) бы близкому человеку, если бы он оказался в такой ситуации?</h3>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-14" class="answer-field" data-answer data-label="Что я сказал(а) бы близкому человеку, если бы он оказался в такой ситуации?" aria-label="Что я сказал(а) бы близкому человеку, если бы он оказался в такой ситуации?" rows="3"></textarea>
         <h3>Какую короткую фразу защитник мог бы сказать мне сейчас?</h3>
-        <div class="quote-space">«________________________________________________________________________»</div>
-        <p>Насколько я верю этой фразе? ____ из 100</p>
+        <textarea id="quote-advocate" class="answer-field answer-field--quote" data-answer data-label="Короткая фраза внутреннего адвоката" aria-label="Короткая фраза внутреннего адвоката" rows="2"></textarea>
+        <label class="rating-field">Насколько я верю этой фразе?
+          <input id="rating-q5-belief" type="number" min="0" max="100" step="1" inputmode="numeric" data-answer data-label="Насколько я верю фразе внутреннего адвоката?">
+          <span>из 100</span>
+        </label>
       </section>
 
       <section class="question" aria-labelledby="question-title-6">
@@ -192,15 +246,15 @@
 
         <h3>Когда критик нападает на внешность</h3>
         <p>Какую конкретную деталь он превращает в общий вывод о моей ценности? Как описать её нейтрально, без оценки всей своей личности? Если сегодня не обязательно полюбить свою внешность, какое уважительное отношение к себе всё же возможно?</p>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-15" class="answer-field" data-answer data-label="Когда критик нападает на внешность: какую деталь он превращает в вывод о моей ценности и какое уважительное отношение к себе возможно?" aria-label="Когда критик нападает на внешность: какую деталь он превращает в вывод о моей ценности и какое уважительное отношение к себе возможно?" rows="3"></textarea>
 
         <h3>Когда критик нападает на мою уверенность</h3>
         <p>Что я предполагаю о мыслях других людей и что наблюдаю на самом деле? Обязана ли уверенность появиться до действия? Какой небольшой шаг я могу сделать, даже если волнуюсь?</p>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-16" class="answer-field" data-answer data-label="Когда критик нападает на уверенность: что я предполагаю о мыслях других и какой небольшой шаг могу сделать?" aria-label="Когда критик нападает на уверенность: что я предполагаю о мыслях других и какой небольшой шаг могу сделать?" rows="3"></textarea>
 
         <h3>Когда критик объявляет меня неуспешным человеком</h3>
         <p>Какого результата я хотел(а) и от чего он зависел? Что я сделал(а), чему научился(лась) или выдержал(а), независимо от результата? Какой следующий шаг поможет учесть опыт без самонаказания?</p>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-17" class="answer-field" data-answer data-label="Когда критик объявляет меня неуспешным человеком: чему я научился(лась) и какой следующий шаг поможет учесть опыт?" aria-label="Когда критик объявляет меня неуспешным человеком: чему я научился(лась) и какой следующий шаг поможет учесть опыт?" rows="3"></textarea>
       </section>
 
       <div class="print-page-break" aria-hidden="true"></div>
@@ -209,30 +263,49 @@
         <h2 class="question-title" id="question-title-7"><span class="question-number">7</span>Маленький шаг перед другими людьми</h2>
         <p>Эта часть необязательна. Выберите только небольшой, безопасный и посильный шаг; если нужно, обсудите его с терапевтом.</p>
         <h3>В похожей ситуации я боюсь, что произойдёт:</h3>
-        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
-        <p>Насколько я уверен(а), что это произойдёт? ____ из 100</p>
+        <textarea id="answer-18" class="answer-field answer-field--short" data-answer data-label="В похожей ситуации я боюсь, что произойдёт:" aria-label="В похожей ситуации я боюсь, что произойдёт:" rows="2"></textarea>
+        <label class="rating-field">Насколько я уверен(а), что это произойдёт?
+          <input id="rating-q7-prediction" type="number" min="0" max="100" step="1" inputmode="numeric" data-answer data-label="Насколько я уверен(а), что это произойдёт?">
+          <span>из 100</span>
+        </label>
         <h3>Что я готов(а) попробовать, даже если уверенности пока мало?</h3>
-        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+        <textarea id="answer-19" class="answer-field answer-field--short" data-answer data-label="Что я готов(а) попробовать, даже если уверенности пока мало?" aria-label="Что я готов(а) попробовать, даже если уверенности пока мало?" rows="2"></textarea>
         <h3>Что произошло на самом деле? Запишите наблюдаемые факты, без оценок себя.</h3>
-        <div class="answer-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <textarea id="answer-20" class="answer-field" data-answer data-label="Что произошло на самом деле? Запишите наблюдаемые факты, без оценок себя." aria-label="Что произошло на самом деле? Запишите наблюдаемые факты, без оценок себя." rows="3"></textarea>
         <h3>Что я узнал(а) о ситуации, своих возможностях или прогнозе критика?</h3>
-        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+        <textarea id="answer-21" class="answer-field answer-field--short" data-answer data-label="Что я узнал(а) о ситуации, своих возможностях или прогнозе критика?" aria-label="Что я узнал(а) о ситуации, своих возможностях или прогнозе критика?" rows="2"></textarea>
       </section>
 
       <section class="question" aria-labelledby="question-title-8">
         <h2 class="question-title" id="question-title-8"><span class="question-number">8</span>Завершение</h2>
         <div class="rating-line">
-          <span>Насколько я верю исходной мысли сейчас? ____ из 100</span>
-          <span>Что я чувствую и насколько сильно? __________________ ____ из 100</span>
+          <label class="rating-field">Насколько я верю исходной мысли сейчас?
+            <input id="rating-q8-belief" type="number" min="0" max="100" step="1" inputmode="numeric" data-answer data-label="Насколько я верю исходной мысли сейчас?">
+            <span>из 100</span>
+          </label>
+          <label class="rating-field">Что я чувствую?
+            <input id="feeling-q8" type="text" data-answer data-label="Что я чувствую?" autocomplete="off">
+          </label>
+          <label class="rating-field">Насколько сильно?
+            <input id="rating-q8-feeling" type="number" min="0" max="100" step="1" inputmode="numeric" data-answer data-label="Насколько сильно это чувство?">
+            <span>из 100</span>
+          </label>
         </div>
         <h3>Что изменилось в моей позиции? Что осталось трудным?</h3>
-        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+        <textarea id="answer-22" class="answer-field answer-field--short" data-answer data-label="Что изменилось в моей позиции? Что осталось трудным?" aria-label="Что изменилось в моей позиции? Что осталось трудным?" rows="2"></textarea>
         <h3>Какую одну фразу я хочу взять с собой?</h3>
-        <div class="quote-space">«________________________________________________________________________»</div>
+        <textarea id="quote-takeaway" class="answer-field answer-field--quote" data-answer data-label="Фраза, которую я хочу взять с собой" aria-label="Фраза, которую я хочу взять с собой" rows="2"></textarea>
         <h3>Как я могу поддержать себя после этого упражнения?</h3>
-        <div class="answer-lines short" aria-hidden="true"><span></span><span></span></div>
+        <textarea id="answer-23" class="answer-field answer-field--short" data-answer data-label="Как я могу поддержать себя после этого упражнения?" aria-label="Как я могу поддержать себя после этого упражнения?" rows="2"></textarea>
         <p>Цель не в том, чтобы сразу почувствовать себя хорошо. Достаточно, если рядом с голосом критика появилось ещё одно, более справедливое мнение.</p>
       </section>
+
+        <div class="form-actions form-actions--bottom" role="group" aria-label="Действия с тетрадкой">
+          <button class="button button-primary" type="button" data-action="download">Скачать ответы (.txt)</button>
+          <button class="button button-secondary" type="button" data-action="clear">Очистить ответы</button>
+        </div>
+        <p class="status-message" data-status aria-hidden="true"></p>
+      </div>
 
       <footer class="page-footer">
         <p>Если захочется обсудить упражнение на встрече, можно принести один ответ. Делиться всеми записями не обязательно.</p>
