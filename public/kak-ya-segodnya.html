@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#f6eedf">
+  <title>Как я сегодня? | Вечерний дневник самонаблюдения</title>
+  <meta name="description" content="Три вопроса о чувствах за день и короткая вечерняя практика. Можно записать несколько слов или ответить про себя.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23f6eedf'/%3E%3Cpath d='M6 22a14 14 0 0 1 28 0' fill='%23f2ae3d'/%3E%3Cpath d='M5 24h30M11 29h18' stroke='%233f4a2e' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/dnevnik-samonablyudeniya.css">
+  <link rel="stylesheet" href="/posle-razgovora/style.css">
+  <link rel="stylesheet" href="/kak-ya-segodnya/evening.css">
+  <script defer src="/kak-ya-segodnya/evening.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="heading">
+        <h1>Как я сегодня?</h1>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 132 80" fill="none">
+          <path fill="#f2ae3d" d="M21 49a45 45 0 0 1 90 0Z"/>
+          <path stroke="#3f4a2e" stroke-width="3" stroke-linecap="round" d="M3 52h126M19 62h94M42 72h48"/>
+        </svg>
+      </div>
+      <p class="subtitle">Вечерний дневник самонаблюдения</p>
+      <p>К вечеру бывает проще вспомнить, что Вы сегодня сделали, чем сказать, как Вам было.</p>
+      <p>Выберите момент, когда безопасно отвлечься. Достаточно нескольких слов. Можно ответить на один вопрос или сразу перейти к практике.</p>
+      <nav aria-label="Быстрый доступ">
+        <a href="#practice">Перейти к практике <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+        <a href="/kak-ya-segodnya/kak-ya-segodnya.pdf" download rel="nofollow"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PDF на семь вечеров</a>
+      </nav>
+    </header>
+
+    <aside class="notice" aria-label="Перед записью">
+      <p>Пишите о себе, без имён, мест и подробностей работы. Если записи могут прочесть другие, ответьте про себя.</p>
+      <details>
+        <summary>Где останутся записи?</summary>
+        <p>Сайт не получает Ваших ответов. Черновик хранится в этой вкладке. Браузер может восстановить его вместе с ней. Чтобы убрать запись, нажмите «Очистить поля».</p>
+        <p>Если хотите сохранить запись на другой день, скачайте её перед очисткой. Скачанные файлы останутся на устройстве. Тот, кто может их открыть, увидит и ответы.</p>
+      </details>
+    </aside>
+
+    <div class="date-field">
+      <label for="date">Дата <span>по желанию</span></label>
+      <input type="date" id="date" autocomplete="off">
+    </div>
+    <p class="storage" role="status">Для каждого вечера можно скачать отдельную запись.</p>
+
+    <section class="question">
+      <h2><span class="num" aria-hidden="true">1</span><label for="feel">Что я сегодня чувствовал?</label></h2>
+      <p id="feel-help">Что было утром, что появилось к вечеру? Чувств может быть несколько. Злость, грусть, тревога, радость, нежность, облегчение… «Пока не понимаю» тоже подходит.</p>
+      <textarea id="feel" aria-describedby="feel-help" rows="3" autocomplete="off" spellcheck="false"></textarea>
+    </section>
+
+    <section class="question">
+      <h2><span class="num" aria-hidden="true">2</span><label for="now">Как мне сейчас?</label></h2>
+      <p id="now-help">Какое чувство осталось со мной к вечеру? Что я замечаю в теле? Может быть, тепло в ладонях или тяжесть в плечах.</p>
+      <textarea id="now" aria-describedby="now-help" rows="2" autocomplete="off" spellcheck="false"></textarea>
+    </section>
+
+    <section class="question">
+      <h2><span class="num" aria-hidden="true">3</span><label for="mine">Что мне было приятно или интересно?</label></h2>
+      <p id="mine-help">Может быть, запомнилась чья-то шутка, вкус чая или строчка из песни. Если сегодня такого момента не было, можно вспомнить, чем Вы обычно занимаетесь с удовольствием.</p>
+      <textarea id="mine" aria-describedby="mine-help" rows="2" autocomplete="off" spellcheck="false"></textarea>
+    </section>
+
+    <section class="pause" id="practice" tabindex="-1" aria-labelledby="practice-title">
+      <h2 id="practice-title">Пара минут для себя</h2>
+      <p><strong>Оглянитесь.</strong> Выберите один предмет рядом. Какого он цвета? Как на него падает свет?</p>
+      <p><strong>Почувствуйте, как стопы касаются пола или земли.</strong> Чуть смените позу. Как Вам удобнее? Если прислушиваться к телу неприятно, переведите взгляд на предмет рядом.</p>
+      <p><strong>Если бы эти минуты принадлежали только Вам, чем бы Вы занялись?</strong> Что из этого сейчас по силам? Можно напеть про себя любимую песню, немного порисовать, не спеша выпить чаю или побыть в тишине.</p>
+      <p>Если становится тяжелее, остановитесь, посмотрите вокруг и назовите несколько предметов, которые видите. Дописывать не нужно.</p>
+    </section>
+
+    <section class="choice-now">
+      <h2><label for="choice">Что я хочу сделать для себя сейчас?</label></h2>
+      <textarea id="choice" rows="2" autocomplete="off" spellcheck="false"></textarea>
+      <p>Если есть возможность, отложите дневник и сделайте то, что выбрали. Если больше всего хочется отдохнуть, на этом можно закончить.</p>
+      <div class="actions" hidden>
+        <button type="button" class="save"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать запись</button>
+        <button type="button" class="clear">Очистить поля</button>
+      </div>
+      <p class="status" role="status"></p>
+      <noscript>Для сохранения черновика и скачивания ответов нужен JavaScript. Можно скачать пустую тетрадку в начале страницы.</noscript>
+    </section>
+    <footer>
+      <p>В следующий раз можно начать с чистого листа. Если день пропустили, заполнять его задним числом не нужно.</p>
+      <a id="template" href="/kak-ya-segodnya/vecher.txt" download="vecher.txt" rel="nofollow">Скачать пустой шаблон для заметок</a>
+    </footer>
+  </main>
+</body>
+</html>

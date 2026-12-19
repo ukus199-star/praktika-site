@@ -1,0 +1,27 @@
+.heading h1 {max-width:none}
+nav {row-gap:0}
+.date-field {margin:24px 0 0;width:min(100%,240px)}
+.date-field label {margin:0}
+.date-field span {font-weight:500;color:var(--quiet)}
+.date-field input {min-width:0;display:block}
+.storage {margin:8px 0 22px}
+.question h2 {display:flex;align-items:flex-start;gap:11px;line-height:1.35}
+h2 label {font:inherit;margin:0;color:inherit}
+.num {margin-top:.1em}
+.question textarea {margin-top:14px}
+.pause {margin:0 0 26px}
+.pause h2,.pause strong {color:var(--olive)}
+.choice-now {margin-bottom:26px}
+.choice-now textarea {margin-top:16px}
+.status:empty {margin:0}
+@media (max-width:475px) {
+  .heading .sun {width:clamp(42px,16vw,76px)}
+  .heading h1 {font-size:clamp(1.48rem,7.5vw,2.2rem)}
+  nav {column-gap:18px}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+}
+@media print {
+  .choice-now,.date-field {break-inside:avoid}
+}
