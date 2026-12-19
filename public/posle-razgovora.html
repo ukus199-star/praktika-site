@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#f6eedf">
+  <title>После трудного разговора | Дневник наблюдений</title>
+  <meta name="description" content="Пять вопросов о том, как Вам после разговора. Можно ответить на один из них или скачать тетрадку для себя.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23f6eedf'/%3E%3Cpath d='M6 22a14 14 0 0 1 28 0' fill='%23f2ae3d'/%3E%3Cpath d='M5 24h30M11 29h18' stroke='%233f4a2e' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/dnevnik-samonablyudeniya.css">
+  <link rel="stylesheet" href="/posle-razgovora/style.css">
+  <script defer src="/posle-razgovora/diary.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="heading">
+        <h1>После трудного разговора</h1>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 132 80" fill="none">
+          <path fill="#f2ae3d" d="M21 49a45 45 0 0 1 90 0Z"/>
+          <path stroke="#3f4a2e" stroke-width="3" stroke-linecap="round" d="M3 52h126M19 62h94M42 72h48"/>
+        </svg>
+      </div>
+      <p class="subtitle">Дневник наблюдений за своими чувствами</p>
+      <p>Бывает, за день поговоришь с десятками людей, а о том, каково тебе самому, поговорить не с кем.</p>
+      <p>Здесь можно дать себе минуту и сказать то, что весь день приходилось держать при себе. Запишите несколько слов или ответьте мысленно.</p>
+      <nav aria-label="Действия с тетрадкой">
+        <a href="/posle-razgovora/posle-razgovora.txt" download="posle-razgovora.txt"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать пустую тетрадку</a>
+        <a href="#later">Перейти к разделу «Чуть позже»</a>
+      </nav>
+    </header>
+
+    <aside class="notice" aria-label="Перед началом">
+      <p>Выберите момент, когда безопасно отвлечься. Если обстановка требует Вашего внимания, отложите тетрадку. Не записывайте имён, мест, чужих слов и подробностей работы. Если кто-то может увидеть Ваши записи, лучше обойтись без них.</p>
+      <details>
+        <summary>Где останутся ответы?</summary>
+        <p>Ваши ответы не отправляются на сервер и не видны терапевту. Черновик доступен тому, кто может открыть эту вкладку. Браузер может восстановить его вместе с вкладкой. Чтобы убрать запись, нажмите «Очистить ответы».</p>
+        <p>Если Вы скачаете ответы, файл останется на устройстве до удаления. Очистка полей не удаляет скачанные файлы.</p>
+      </details>
+    </aside>
+
+    <section class="short" aria-labelledby="short">
+      <h2 id="short">Если сил хватает на одну строчку</h2>
+      <p class="storage">Черновик хранится только в этой вкладке. На общих устройствах очищайте ответы.</p>
+      <label for="entry6">Сейчас мне… Для себя я могу…</label>
+        <textarea rows="2" id="entry6" autocomplete="off" spellcheck="false"></textarea>
+      <p>Этого достаточно. Можно закрыть тетрадку и сделать то, что Вы для себя выбрали.</p>
+      <div class="actions" hidden>
+          <button type="button" class="save"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать ответы</button>
+          <button type="button" class="clear">Очистить ответы</button>
+        </div>
+        <p class="status" role="status"></p>
+      <noscript>Чтобы работали сохранение и очистка, включите JavaScript. Можно скачать пустую тетрадку в начале страницы.</noscript>
+    </section>
+
+    <section class="long" aria-labelledby="long">
+      <h2 id="long">Если хочется разобраться подробнее</h2>
+      <p>Выберите один вопрос. К остальным можно вернуться, если захочется. Попробуйте заметить и те дни, когда после разговора Вам было спокойнее, чем обычно. Заполнять тетрадку каждый день не нужно.</p>
+      <aside class="pause">
+        <h3>Когда стоит остановиться</h3>
+        <p>Если становится заметно тяжелее, мысли ходят по кругу или кажется, будто всё происходит заново, отложите тетрадку. Посмотрите вокруг. Отметьте про себя, где Вы сейчас, назовите несколько предметов, которые видите. Дописывать не нужно.</p>
+        <p>Если трудно сориентироваться или позаботиться о своей безопасности, сразу обратитесь за помощью к человеку рядом или к медику.</p>
+      </aside>
+
+      <section class="question" aria-labelledby="q13">
+        <h3 id="q13"><span class="num">1</span>Что я замечаю сейчас?</h3>
+        <p>Начните с того, что проще заметить. Это может быть чувство, мысль, ощущение в теле или желание что-то сделать. Достаточно чего-то одного.</p>
+        <label for="entry15">Сейчас я замечаю…</label>
+        <textarea rows="3" id="entry15" autocomplete="off" spellcheck="false"></textarea>
+        <label for="timing">Когда я впервые это заметил?</label>
+        <select id="timing" autocomplete="off">
+          <option value="">Можно пропустить</option>
+          <option>Ещё во время разговора</option>
+          <option>Сразу после</option>
+          <option>Гораздо позже</option>
+          <option>Трудно сказать</option>
+        </select>
+      </section>
+
+      <section class="question" aria-labelledby="q17">
+        <h3 id="q17"><span class="num">2</span>Как мне было во время разговора?</h3>
+        <p>Можно опереться на то, что Вы уже помните. Восстанавливать разговор по порядку не нужно. Если возвращаться к нему не хочется, пропустите этот вопрос.</p>
+        <label for="entry19">Что я показывал собеседнику?</label>
+        <textarea rows="3" id="entry19" autocomplete="off" spellcheck="false"></textarea>
+        <label for="entry20">А что я чувствовал и чего мне хотелось в тот момент?</label>
+        <textarea rows="3" id="entry20" autocomplete="off" spellcheck="false"></textarea>
+        <p>Можно и злиться на человека, и сочувствовать ему. Бывает, что только к вечеру замечаешь, как устал. Если сейчас внутри пусто или Вы пока не понимаете, что чувствуете, этого наблюдения достаточно.</p>
+      </section>
+
+      <section class="question" aria-labelledby="q22">
+        <h3 id="q22"><span class="num">3</span>Что мне хотелось бы кому-нибудь сказать?</h3>
+        <p>О самом разговоре можно ничего не рассказывать. Что Вам хотелось бы сказать о себе?</p>
+        <label for="entry24">Мне хочется, чтобы кто-нибудь знал…</label>
+        <textarea rows="4" id="entry24" autocomplete="off" spellcheck="false"></textarea>
+        <p>Эти слова могут остаться здесь. Вы сами решите, захотите ли когда-нибудь ими поделиться.</p>
+      </section>
+
+      <section class="question" aria-labelledby="q26">
+        <h3 id="q26"><span class="num">4</span>Чего мне хочется в ответ?</h3>
+        <p>Может быть, Вам важно услышать какие-то слова. Или хочется, чтобы кто-то побыл рядом, помолчал с Вами, обнял, взял на себя часть забот.</p>
+        <label for="entry28">Мне бы сейчас хотелось…</label>
+        <textarea rows="3" id="entry28" autocomplete="off" spellcheck="false"></textarea>
+        <p>Если хочется слов, попробуйте записать их так, как хотели бы их услышать. Можно подумать, что Вы сами ответили бы дорогому Вам человеку, если бы он поделился тем же. Оставьте только те слова, которым Вы верите.</p>
+        <label for="entry30">Мне важно услышать…</label>
+        <textarea rows="3" id="entry30" autocomplete="off" spellcheck="false"></textarea>
+        <p>Бывает, что хочется услышать голос одного конкретного человека, а связи нет. Тогда достаточно заметить, как Вам его не хватает.</p>
+      </section>
+
+      <section class="question" aria-labelledby="q32">
+        <h3 id="q32"><span class="num">5</span>Как мне сейчас, после записи?</h3>
+        <p>Сравните, как Вам было до записи и как сейчас. Стало легче, тяжелее, всё осталось так же или появилось другое чувство?</p>
+        <label for="entry34">Сейчас мне…</label>
+        <textarea rows="2" id="entry34" autocomplete="off" spellcheck="false"></textarea>
+        <p>Запись можно закончить, даже если легче не стало. Оглянитесь вокруг. Что Вам сейчас по силам? Может быть, выпить воды, размять плечи, немного помолчать или вернуться к привычному делу.</p>
+        <label for="entry36">Когда я закрою тетрадку, я…</label>
+        <textarea rows="2" id="entry36" autocomplete="off" spellcheck="false"></textarea>
+      </section>
+    </section>
+
+    <section class="later" aria-labelledby="later">
+      <h2 id="later" tabindex="-1">Чуть позже</h2>
+      <p>Когда появится возможность, заметьте, что Вы в итоге сделали и как Вам стало спустя время. Можно ответить про себя, не открывая прошлую запись.</p>
+      <label for="entry39">Что я сделал для себя? Что изменилось потом?</label>
+        <textarea rows="3" id="entry39" autocomplete="off" spellcheck="false"></textarea>
+      <p>Бывает, что напряжение спало, а одиночество осталось. Можно заметить и то и другое.</p>
+      <p>Если Вы нашли что-то, что Вам подходит, оставьте себе короткую подсказку на похожий день.</p>
+      <label for="entry42">Когда я замечу… я могу…</label>
+        <textarea rows="2" id="entry42" autocomplete="off" spellcheck="false"></textarea>
+      <div class="actions" hidden>
+          <button type="button" class="save"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать ответы</button>
+          <button type="button" class="clear">Очистить ответы</button>
+        </div>
+        <p class="status" role="status"></p>
+    </section>
+
+    <footer>
+      <h2>Если мы будем говорить об этом на встрече</h2>
+      <p>Вы можете оставить записи у себя. Если захотите, выберите одну фразу, на которой задержались. С неё и начнём. Можно также сказать, что какой-то вопрос оказался лишним или что после записи стало тяжелее. Тогда вместе решим, стоит ли продолжать и что изменить.</p>
+      <a href="/posle-razgovora/posle-razgovora.txt" download="posle-razgovora.txt"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать пустую тетрадку</a>
+    </footer>
+  </main>
+</body>
+</html>
